@@ -3,6 +3,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
+  const token = localStorage.getItem("token");
+
   return (
     <nav className="bg-gray-800 text-white p-4 shadow-md">
       <div className="container mx-auto flex justify-between items-center">
@@ -19,11 +21,16 @@ const Navbar = () => {
           <Link to="/products" className="hover:text-green-300">
             Products
           </Link>{" "}
-          <Link to="/admin" className="hover:text-green-300">Admin</Link> 
-          {/* <-- ADD THIS */}
-          <Link to="/request-pickup" className="hover:text-green-300">
-            Request Pickup
-          </Link>
+          {token && (
+            <>
+              <Link to="/admin" className="hover:text-green-300">
+                Admin
+              </Link>
+              <Link to="/request-pickup" className="hover:text-green-300">
+                Request Pickup
+              </Link>
+            </>
+          )}
           <Link to="/register" className="hover:text-green-300">
             Register
           </Link>
