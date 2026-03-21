@@ -1,4 +1,5 @@
 import axios from "axios";
+import api from "./api";
 
 // 1. Use Environment Variables for the Base URL
 // This ensures it works in both development and production
@@ -10,7 +11,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/auth"
 export const register = async (userData) => {
   try {
     // Destructuring userData in the argument makes the function cleaner
-    const response = await axios.post(`${API_URL}/register`, userData);
+    const response = await api.post(`${API_URL}/register`, userData);
     return response.data;
   } catch (error) {
     // Standardizing the error message for the UI
@@ -24,8 +25,11 @@ export const register = async (userData) => {
  */
 export const login = async (credentials) => {
   try {
-    const response = await axios.post(`${API_URL}/login`, credentials);
-    
+    const response = await api.post(`${API_URL}/login`, {
+      email : credentials.email , 
+      password : credentials.password
+    });
+    console.log(credentials) 
     // 2. Critical: If the backend returns a token, save it!
     if (response.data.token) {
       localStorage.setItem("token", response.data.token);

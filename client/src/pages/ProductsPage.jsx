@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getProducts } from '../api/ProductApi'; 
 import ProductCard from '../components/ProductCard';
+import Navbar from '../components/Navbar';
 const ProductsPage = () => {
   const [products, setProducts] = useState(null); 
   const [loading, setLoading] = useState(false);
@@ -32,6 +33,8 @@ const ProductsPage = () => {
   }, [products]);
 
   return (
+   <>
+   <Navbar/>
     <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
       <h1>Product Catalog</h1>
       
@@ -52,6 +55,7 @@ const ProductsPage = () => {
         </div>
       )}
     </div>
+   </>
   );
 };
  const gridStyle = {

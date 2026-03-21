@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { getUser } from '../api/getUser';
+import Navbar from '../components/Navbar';
 
 const DashboardPage = () => {
   const [data, setData] = useState(null);
@@ -28,6 +29,8 @@ const DashboardPage = () => {
   }, []);
 
   return (
+    <>
+    <Navbar/>
     <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
       <h1>Dashboard</h1>
       
@@ -61,6 +64,7 @@ const DashboardPage = () => {
         Refresh Profile
       </button>
     </div>
+    </>
   );
 };
 

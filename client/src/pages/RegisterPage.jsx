@@ -1,18 +1,18 @@
 // client/src/pages/RegisterPage.jsx
 
-import React, { useState } from 'react';
-import axios from 'axios';
-import { useNavigate, Link } from 'react-router-dom';
-import { register } from '../api/authApi';
+import React, { useState } from "react";
+import axios from "axios";
+import { useNavigate, Link } from "react-router-dom";
+import { register } from "../api/authApi";
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    role: 'user', // Default role
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    role: "user", // Default role
   });
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -25,34 +25,26 @@ const RegisterPage = () => {
   const onSubmit = async (e) => {
     e.preventDefault();
     if (password !== confirmPassword) {
-      setError('Passwords do not match');
+      setError("Passwords do not match");
       return;
     }
     setLoading(true);
-    setError('');
+    setError("");
     try {
       const newUser = { name, email, password, role };
-      const config = {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      };
-      const body = JSON.stringify(newUser);
 
-      const response = await register(  name , email , password , role );
-      localStorage.setItem('token', response.token);
-      
-      navigate('/login');
+      const response = await register(newUser);
+      localStorage.setItem("token", response.token);
 
+      navigate("/login");
     } catch (err) {
       setLoading(false);
-      // The backend sends a specific error message, let's use it
-      if (err.response && err.response.data.message) {
-        setError(err.response.data.message);
+      if (err.message) {
+        setError(err.message);
       } else {
-        setError('Something went wrong. Please try again.');
+        setError("Something went wrong. Please try again.");
       }
-      console.error(err.response);
+      console.error(err);
     }
   };
 
@@ -60,14 +52,26 @@ const RegisterPage = () => {
     <div className="container mx-auto p-4 pt-6 md:p-6 lg:p-12">
       <div className="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
         <div className="p-8">
-          <h2 className="text-2xl font-bold text-center text-gray-800">Create Your Account</h2>
-          <p className="text-center text-gray-600 mt-2">Join the movement for a cleaner planet.</p>
-          
-          {error && <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-4" role="alert">{error}</div>}
+          <h2 className="text-2xl font-bold text-center text-gray-800">
+            Create Your Account
+          </h2>
+          <p className="text-center text-gray-600 mt-2">
+            Join the movement for a cleaner planet.
+          </p>
+
+          {error && (
+            <div
+              className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-4"
+              role="alert">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={onSubmit} className="mt-6">
             <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="name">
                 Full Name
               </label>
               <input
@@ -82,7 +86,9 @@ const RegisterPage = () => {
               />
             </div>
             <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="email">
                 Email Address
               </label>
               <input
@@ -97,7 +103,9 @@ const RegisterPage = () => {
               />
             </div>
             <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="password">
                 Password
               </label>
               <input
@@ -113,7 +121,9 @@ const RegisterPage = () => {
               />
             </div>
             <div className="mb-6">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="confirmPassword">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="confirmPassword">
                 Confirm Password
               </label>
               <input
@@ -128,16 +138,17 @@ const RegisterPage = () => {
               />
             </div>
             <div className="mb-6">
-               <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="role">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="role">
                 I am a
               </label>
-              <select 
+              <select
                 id="role"
                 name="role"
                 value={role}
                 onChange={onChange}
-                className="shadow border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              >
+                className="shadow border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
                 <option value="user">User (I want to recycle)</option>
                 <option value="agent">Collection Agent</option>
               </select>
@@ -146,15 +157,16 @@ const RegisterPage = () => {
               <button
                 className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full disabled:bg-green-300"
                 type="submit"
-                disabled={loading}
-              >
-                {loading ? 'Creating Account...' : 'Register'}
+                disabled={loading}>
+                {loading ? "Creating Account..." : "Register"}
               </button>
             </div>
           </form>
-           <p className="text-center text-gray-600 text-sm mt-6">
-            Already have an account?{' '}
-            <Link to="/login" className="font-bold text-green-600 hover:text-green-800">
+          <p className="text-center text-gray-600 text-sm mt-6">
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              className="font-bold text-green-600 hover:text-green-800">
               Log In
             </Link>
           </p>

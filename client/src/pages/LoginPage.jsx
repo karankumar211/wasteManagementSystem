@@ -1,15 +1,15 @@
 // client/src/pages/LoginPage.jsx
 
-import React, { useState } from 'react';
-import axios from 'axios';
-import { useNavigate, Link } from 'react-router-dom';
-import { login } from '../api/authApi';
+import React, { useState } from "react";
+import axios from "axios";
+import { useNavigate, Link } from "react-router-dom";
+import { login } from "../api/authApi";
 const LoginPage = () => {
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   });
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -18,33 +18,24 @@ const LoginPage = () => {
   const onChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-
   const onSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setError('');
+    setError("");
     try {
-      const config = {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      };
-      const body = JSON.stringify({ email, password });
-      
-      const response = await login(email, password);
-      localStorage.setItem('token', response.token);
+      const response = await login({ email, password });
+      localStorage.setItem("token", response.token);
 
-
-      navigate('/');
-
+      navigate("/");
     } catch (err) {
       setLoading(false);
-      if (err.response && err.response.data.message) {
-        setError(err.response.data.message);
+      // authApi.jsx throws a standard Error object, so we read err.message
+      if (err.message) {
+        setError(err.message);
       } else {
-        setError('Login failed. Please check your credentials.');
+        setError("Login failed. Please check your credentials.");
       }
-      console.error(err.response);
+      console.error(err);
     }
   };
 
@@ -52,14 +43,26 @@ const LoginPage = () => {
     <div className="container mx-auto p-4 pt-6 md:p-6 lg:p-12">
       <div className="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
         <div className="p-8">
-          <h2 className="text-2xl font-bold text-center text-gray-800">Welcome Back!</h2>
-          <p className="text-center text-gray-600 mt-2">Log in to continue your journey.</p>
-          
-          {error && <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-4" role="alert">{error}</div>}
+          <h2 className="text-2xl font-bold text-center text-gray-800">
+            Welcome Back!
+          </h2>
+          <p className="text-center text-gray-600 mt-2">
+            Log in to continue your journey.
+          </p>
+
+          {error && (
+            <div
+              className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-4"
+              role="alert">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={onSubmit} className="mt-6">
             <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="email">
                 Email Address
               </label>
               <input
@@ -68,13 +71,15 @@ const LoginPage = () => {
                 type="email"
                 placeholder="you@example.com"
                 name="email"
-                value={email}
+                value={formData.email}
                 onChange={onChange}
                 required
               />
             </div>
             <div className="mb-6">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="password">
                 Password
               </label>
               <input
@@ -92,15 +97,16 @@ const LoginPage = () => {
               <button
                 className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full disabled:bg-green-300"
                 type="submit"
-                disabled={loading}
-              >
-                {loading ? 'Logging In...' : 'Log In'}
+                disabled={loading}>
+                {loading ? "Logging In..." : "Log In"}
               </button>
             </div>
           </form>
-           <p className="text-center text-gray-600 text-sm mt-6">
-            Don't have an account?{' '}
-            <Link to="/register" className="font-bold text-green-600 hover:text-green-800">
+          <p className="text-center text-gray-600 text-sm mt-6">
+            Don't have an account?{" "}
+            <Link
+              to="/register"
+              className="font-bold text-green-600 hover:text-green-800">
               Register Now
             </Link>
           </p>
