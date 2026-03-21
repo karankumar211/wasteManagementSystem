@@ -1,6 +1,8 @@
-import React from 'react';
+import React from "react";
+import { useCart } from "../pages/CartContext";
 
 const ProductCard = ({ product }) => {
+  const { addToCart } = useCart();
   // Defensive check: If product is null, return nothing
   if (!product) return null;
 
@@ -17,22 +19,17 @@ const ProductCard = ({ product }) => {
         <h3 style={styles.title} title={title}>
           {title.length > 50 ? title.substring(0, 47) + "..." : title}
         </h3>
-        
+
         <div style={styles.ratingRow}>
           <span style={styles.stars}>⭐ {rating.rate}</span>
           <span style={styles.count}>({rating.count} reviews)</span>
         </div>
 
-        <p style={styles.description}>
-          {description.substring(0, 100)}...
-        </p>
+        <p style={styles.description}>{description.substring(0, 100)}...</p>
 
         <div style={styles.footer}>
           <span style={styles.price}>${price.toFixed(2)}</span>
-          <button 
-            style={styles.button}
-            onClick={() => console.log(`Added ${title} to cart`)}
-          >
+          <button style={styles.button} onClick={() => addToCart(product)}>
             Add to Cart
           </button>
         </div>
@@ -53,7 +50,7 @@ const styles = {
     transition: "transform 0.2s",
     display: "flex",
     flexDirection: "column",
-    margin: "10px"
+    margin: "10px",
   },
   imageContainer: {
     position: "relative",
@@ -61,12 +58,12 @@ const styles = {
     padding: "20px",
     backgroundColor: "#fff",
     display: "flex",
-    justifyContent: "center"
+    justifyContent: "center",
   },
   image: {
     maxHeight: "100%",
     maxWidth: "100%",
-    objectFit: "contain"
+    objectFit: "contain",
   },
   categoryBadge: {
     position: "absolute",
@@ -78,13 +75,13 @@ const styles = {
     fontSize: "12px",
     textTransform: "uppercase",
     fontWeight: "bold",
-    color: "#6b7280"
+    color: "#6b7280",
   },
   content: {
     padding: "16px",
     display: "flex",
     flexDirection: "column",
-    gap: "8px"
+    gap: "8px",
   },
   title: {
     fontSize: "16px",
@@ -92,38 +89,38 @@ const styles = {
     margin: "0",
     color: "#111827",
     height: "40px",
-    overflow: "hidden"
+    overflow: "hidden",
   },
   ratingRow: {
     display: "flex",
     alignItems: "center",
     gap: "5px",
-    fontSize: "14px"
+    fontSize: "14px",
   },
   stars: {
     color: "#f59e0b",
-    fontWeight: "bold"
+    fontWeight: "bold",
   },
   count: {
-    color: "#9ca3af"
+    color: "#9ca3af",
   },
   description: {
     fontSize: "14px",
     color: "#4b5563",
     lineHeight: "1.5",
     height: "60px",
-    margin: "0"
+    margin: "0",
   },
   footer: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: "10px"
+    marginTop: "10px",
   },
   price: {
     fontSize: "20px",
     fontWeight: "bold",
-    color: "#059669"
+    color: "#059669",
   },
   button: {
     backgroundColor: "#2563eb",
@@ -132,8 +129,8 @@ const styles = {
     padding: "8px 12px",
     borderRadius: "6px",
     cursor: "pointer",
-    fontWeight: "500"
-  }
+    fontWeight: "500",
+  },
 };
 
 export default ProductCard;

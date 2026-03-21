@@ -1,6 +1,7 @@
 // server/controllers/pickupController.js
 
 import Pickup from "../models/Pickup.model.js";
+import User from "../models/User.model.js";
 
 // @desc    Create a new pickup request
 // @route   POST /api/pickups
@@ -67,12 +68,20 @@ export const updatePickupStatus = async (req, res) => {
       return res.status(404).json({ message: "Pickup request not found" });
     }
 
+    const oldStatus = pickup.status;
     // Update the status from the request body
     pickup.status = req.body.status || pickup.status;
 
-    // In a real app, if status is 'Completed', you would also add logic here
-    // to calculate and award reward points to the user.
-    // For the hackathon, we'll keep it simple.
+    // Phase 2: Add reward logic!
+    // If the pickup is marked as 'Completed' and it wasn't already, award points.
+    if (pickup.status === "Completed" && oldStatus !== "Completed") {
+      // Give 10 points for every kg of waste
+      const pointsEarned = pickup.wasteQuantity * 10;
+
+      await User.findByIdAndUpdate(pickup.user, {
+        $inc: { rewardPoints: pointsEarned },
+      });
+    }
 
     const updatedPickup = await pickup.save();
     res.json(updatedPickup);

@@ -9,9 +9,9 @@ dotenv.config();
 connectDB();
 
 const app = express();
+app.use(cookieParser());
 app.use(cors());
 app.use(express.json());
-app.use(cookieParser());
 
 const PORT = process.env.PORT || 5000;
 
