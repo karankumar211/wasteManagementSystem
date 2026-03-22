@@ -1,0 +1,31 @@
+in this project we have three roles 
+1. user 
+2. admin 
+3. pickup person 
+
+each has it's differnet modules like 
+1.user 
+we have modules like 
+    1. dashboard : which they can see they user track like how they purchase history , vochers , and our top products 
+    2. profile : user can see they profile , it should has sidebar in which it should be like update profile , 
+    3. e-commerce website which has products listed which they can buy , add to card and make payment 
+    4. schedule pickup page , where they can schedule pickup as per they flexible time 
+    5. login page 
+    6. register page 
+    7. home page which will tell about us , and our propular products will be listed even the user is not login this page should be visible and this page should redirect to login and register page 
+2. admin 
+we have modules like
+  1. dashboard , where admin can see different user information 
+  2. login page 
+  3. signup or register page 
+  4. home page : 
+  5. have access of all things page 
+  6. track pickup person  
+  7.know after user order something from card he should get the details and update shipped , deleveried .. 
+  6. order history , payment infomation 
+3. pickup person
+we should have features like 
+    1. when a user order or schedule a pickup it should get notfication like can accept and deline 
+    2. can see the address in map 
+    3. show previous rides 
+    4. amount earned 

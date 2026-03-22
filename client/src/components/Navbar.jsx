@@ -1,54 +1,77 @@
-// client/src/components/Navbar.jsx
 import React from "react";
 import { Link } from "react-router-dom";
-import { useCart } from "../pages/CartContext";
 
 const Navbar = () => {
-  const token = localStorage.getItem("token");
-  const { cart } = useCart();
-
   return (
-    <nav className="bg-gray-800 text-white p-4 shadow-md">
-      <div className="container mx-auto flex justify-between items-center">
-        <Link to="/" className="text-2xl font-bold text-green-400">
-          Plastic+
-        </Link>
-        <div className="space-x-4">
-          <Link to="/" className="hover:text-green-300">
+    <nav
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        padding: "1rem 2rem",
+        backgroundColor: "#10b981",
+        color: "white",
+      }}>
+      <div style={{ fontSize: "1.5rem", fontWeight: "bold" }}>Plastic+</div>
+      <ul
+        style={{
+          display: "flex",
+          listStyle: "none",
+          gap: "1.5rem",
+          margin: 0,
+          alignItems: "center",
+        }}>
+        <li style={{ cursor: "pointer" }}>
+          <Link to="/" style={{ color: "white", textDecoration: "none" }}>
             Home
           </Link>
-          <Link to="/dashboard" className="hover:text-green-300">
+        </li>
+        <li style={{ cursor: "pointer" }}>
+          <Link
+            to="/products"
+            style={{ color: "white", textDecoration: "none" }}>
+            Products
+          </Link>
+        </li>
+        <li style={{ cursor: "pointer" }}>
+          <Link
+            to="/user/dashboard"
+            style={{ color: "white", textDecoration: "none" }}>
             Dashboard
           </Link>
-          <Link to="/products" className="hover:text-green-300">
-            Products
-          </Link>{" "}
-          {token && (
-            <>
-              <Link to="/admin" className="hover:text-green-300">
-                Admin
-              </Link>
-              <Link to="/request-pickup" className="hover:text-green-300">
-                Request Pickup
-              </Link>
-              <Link to="/vouchers" className="hover:text-green-300">
-                Vouchers
-              </Link>
-            </>
-          )}
-          <Link to="/register" className="hover:text-green-300">
-            Register
+        </li>
+        <li>
+          <Link to="/login">
+            <button
+              style={{
+                padding: "0.5rem 1rem",
+                backgroundColor: "white",
+                color: "#10b981",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+                fontWeight: "bold",
+              }}>
+              Login
+            </button>
           </Link>
-          <Link to="/login" className="hover:text-green-300">
-            Login
+        </li>
+        <li>
+          <Link to="/register">
+            <button
+              style={{
+                padding: "0.5rem 1rem",
+                backgroundColor: "transparent",
+                color: "white",
+                border: "1px solid white",
+                borderRadius: "4px",
+                cursor: "pointer",
+                fontWeight: "bold",
+              }}>
+              Register
+            </button>
           </Link>
-          <Link
-            to="/cart"
-            className="hover:text-green-300 font-bold bg-green-600 px-3 py-1 rounded">
-            Cart ({cart.length})
-          </Link>
-        </div>
-      </div>
+        </li>
+      </ul>
     </nav>
   );
 };
